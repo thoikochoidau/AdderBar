@@ -5,11 +5,22 @@ logo light over the cable, the 2.4 GHz receiver or Bluetooth.
 
 Settings are written to the mouse itself, so they keep working when AdderBar isn't running.
 
+## Get it
+
+1. Download the zip from the [latest release](https://github.com/thoikochoidau/AdderBar/releases/latest)
+   and double-click it.
+2. Move AdderBar to your Applications folder and open it.
+3. macOS will say it can't verify the app, because it isn't notarized by Apple. Click **Done**, go to
+   System Settings → Privacy & Security, scroll down and click **Open Anyway**. On macOS 14, Control-click
+   the app and choose **Open** instead. You only do this once per version.
+
+It needs macOS 14 or later, on Apple silicon or Intel. If you'd rather not trust a download,
+[build it yourself](#build-it).
+
 ## Use it
 
-[Build it](#build-it) first; that puts AdderBar in Applications. Open it from there, then click the mouse
-icon in the menu bar for DPI and light, or **Settings…** for everything else. If the menu bar is too full
-to show the icon, open the app again to get its window.
+Click the mouse icon in the menu bar for DPI and light, or **Settings…** for everything else. If the menu
+bar is too full to show the icon, open the app again to get its window.
 
 macOS asks for one permission per kind of connection:
 
@@ -34,7 +45,6 @@ while recording a shortcut or a macro.
   Mac and copied the next time you use one of those.
 - **Polling rate** can't be changed on Bluetooth.
 - Keys are stored by their position on a US keyboard.
-- The app isn't notarized by Apple. On another Mac, macOS will ask before opening it.
 
 ## What has been tested
 
@@ -44,6 +54,7 @@ One DeathAdder V2 Pro with firmware 2.05, on macOS 27 with Apple silicon.
 - **2.4 GHz:** connecting, copying a macro and playing it. Changing other settings, and the newer light
   effects, are only covered by the automated tests.
 - **Cable:** only covered by the automated tests.
+- **Intel Macs:** the download includes an Intel version, but it hasn't been run on one.
 
 Other Razer mice aren't supported. AdderBar ignores them.
 
@@ -56,7 +67,8 @@ In this folder, run:
 ./build.sh install
 ```
 
-That replaces the copy in Applications. Without `install` it leaves `AdderBar.app` in this folder.
+That replaces the copy in Applications. Without `install` it leaves `AdderBar.app` in this folder, and
+with `zip` it makes the download for both kinds of Mac.
 
 ```bash
 ./test.sh
