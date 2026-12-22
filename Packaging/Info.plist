@@ -2,14 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>local.yungbae.adderbar</string>
-<key>CFBundleName</key><string>AdderBar</string>
-<key>CFBundleExecutable</key><string>AdderBar</string>
+<key>CFBundleName</key><string>macOS Razer DeathAdder Revival</string>
+<key>CFBundleDisplayName</key><string>macOS Razer DeathAdder Revival</string>
+<key>CFBundleExecutable</key><string>DeathAdderRevival</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.2</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.3</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
-<key>NSBluetoothAlwaysUsageDescription</key><string>AdderBar changes your mouse's settings over Bluetooth.</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>This app changes your mouse's settings over Bluetooth.</string>
 <key>NSHumanReadableCopyright</key><string>Made by yung bae. Built with Claude (Opus 5.6) by Anthropic.</string>
 </dict></plist>

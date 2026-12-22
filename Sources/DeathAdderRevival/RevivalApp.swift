@@ -1,8 +1,11 @@
 import AdderCore
 import SwiftUI
 
+/// The name people see. Packaging/Info.plist and build.sh have it too.
+let appName = "macOS Razer DeathAdder Revival"
+
 @main
-struct AdderBarApp: App {
+struct RevivalApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
@@ -13,7 +16,7 @@ struct AdderBarApp: App {
         }
         .menuBarExtraStyle(.window)
 
-        Window("AdderBar", id: "settings") {
+        Window(appName, id: "settings") {
             SettingsView().environment(delegate.controller).environment(delegate.controller.model)
         }
         .defaultSize(width: 760, height: 540)
@@ -31,7 +34,7 @@ private struct MenuBarIcon: View {
 
     var body: some View {
         Image(systemName: model.isReady ? "computermouse.fill" : "computermouse")
-            .accessibilityLabel("AdderBar")
+            .accessibilityLabel(appName)
             .onChange(of: isBlocked, initial: true) { _, blocked in if blocked, !controller.hasConnected { showWindow() } }
             .onChange(of: controller.windowRequests) { showWindow() }
     }
@@ -79,6 +82,7 @@ final class Controller {
     /// - Parameter model: a stand-in for previews; the app uses the real one.
     init(model: AppModel? = nil) {
         self.model = model ?? AppModel(
+            // The folder keeps the app's first name, so macros saved by older versions stay.
             file: URL.applicationSupportDirectory.appending(path: "AdderBar/macros.json"),
             defaults: .standard,
             isUserAway: Self.isPointerIdle

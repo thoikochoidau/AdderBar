@@ -28,9 +28,9 @@ struct ConnectionHelp: View {
         case .noMouse:
             ("No Mouse Found", "Plug in the receiver or the cable, or connect the mouse in Bluetooth settings.", "computermouse")
         case .needsInputPermission:
-            ("Allow Input Monitoring", "macOS asks for this before any app may change a mouse's settings. Turn on AdderBar in the list. It only sends settings and never records what you type or click.", "lock.shield")
+            ("Allow Input Monitoring", "macOS asks for this before any app may change a mouse's settings. Turn on \(appName) in the list. It only sends settings and never records what you type or click.", "lock.shield")
         case .needsBluetoothPermission:
-            ("Allow Bluetooth", "Turn on AdderBar in the Bluetooth list to change settings over Bluetooth.", "lock.shield")
+            ("Allow Bluetooth", "Turn on \(appName) in the Bluetooth list to change settings over Bluetooth.", "lock.shield")
         case .connecting(let k):
             ("Connecting…", "Reading your settings over \(k.title).", k.symbol)
         case .asleep:

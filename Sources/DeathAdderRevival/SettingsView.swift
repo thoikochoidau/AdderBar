@@ -183,7 +183,7 @@ struct ButtonsPage: View {
                     .disabled(Control.allCases.allSatisfy { model.buttons[$0]?.block == $0.factory.block })
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Buttons are saved in the mouse and keep working when AdderBar isn't running.")
+                    Text("Buttons are saved in the mouse and keep working when this app isn't running.")
                     if hasSilentMacro {
                         Label {
                             Text("This mouse doesn't play macros over Bluetooth. Buttons set to one do nothing until you use 2.4 GHz or the cable.")
@@ -303,9 +303,9 @@ struct LightPage: View {
                 }
             } header: { Text("Logo light") } footer: {
                 if let live = model.liveLight {
-                    Text("AdderBar plays this effect, so it runs while AdderBar is open and uses more battery. It rests after a minute without the pointer moving." + (live.style.flashes ? " " + flashing : ""))
+                    Text("This app plays the effect, so it runs while the app is open and uses more battery. It rests after a minute without the pointer moving." + (live.style.flashes ? " " + flashing : ""))
                 } else if editor.choice == .saved(.fastSpectrum) {
-                    Text("The mouse plays this by itself, even when AdderBar isn't running. " + flashing)
+                    Text("The mouse plays this by itself, even when this app isn't running. " + flashing)
                 }
             }
             if !editor.isOff {
@@ -341,7 +341,7 @@ struct GeneralPage: View {
                 } else { Text("Not connected").foregroundStyle(.secondary) }
             }
             Section("App") {
-                Toggle("Open AdderBar at login", isOn: $opensAtLogin).onChange(of: opensAtLogin) { _, on in
+                Toggle("Open at login", isOn: $opensAtLogin).onChange(of: opensAtLogin) { _, on in
                     guard on != (SMAppService.mainApp.status == .enabled) else { return }
                     do { try on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister() } catch {
                         model.notice = "macOS didn't allow that change: \(error.localizedDescription)"
@@ -369,7 +369,7 @@ struct AboutPage: View {
             VStack(spacing: 18) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96).accessibilityHidden(true)
                 VStack(spacing: 4) {
-                    Text("AdderBar").font(.title.weight(.semibold))
+                    Text(appName).font(.title.weight(.semibold)).multilineTextAlignment(.center)
                     Text("Version \(version)").foregroundStyle(.secondary)
                 }
                 VStack(spacing: 4) {
@@ -385,7 +385,7 @@ struct AboutPage: View {
                         }
                     }
                 }
-                Text("AdderBar is an independent project. It isn't made, endorsed or supported by Razer. Razer and DeathAdder are trademarks of Razer Inc.")
+                Text("This is an unofficial, independent project. It isn't made, endorsed or supported by Razer. Razer and DeathAdder are trademarks of Razer Inc.")
                     .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 380)
             }
             .padding(28).frame(maxWidth: .infinity)

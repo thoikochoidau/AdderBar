@@ -109,7 +109,7 @@ struct EffectPicker: View {
             Section("Saved in the mouse") {
                 ForEach(Effect.allCases) { Text($0.rawValue).tag(LightChoice?.some(.saved($0))) }
             }
-            Section("Played by AdderBar") {
+            Section("Played by this app") {
                 ForEach(LiveLight.Style.allCases, id: \.self) { Text($0.title).tag(LightChoice?.some(.live($0))) }
             }
         }

@@ -1,4 +1,4 @@
 .build/
-AdderBar.app/
+*.app/
 .DS_Store
 *.zip
